@@ -112,4 +112,17 @@ UserPoint 클래스의 책임 검증을 UserPointTest가 아닌 PointServiceTest
 
 ### 피드백 이후
 
-## Reference
+- 나름 가장 자신있던 부분에 대한 과제에서 `fail` 을 받게 되어 심적으로 상심이 매우 컸다.(심지어 1주차..) 그 만큼 내가 많이 자만하고 있었던것 같다. 이번 기회를 통해 혼자서는 스스로 절때 깨닫지 못할 내용들을 깨달을수 있게 되어 매우 만족스러웠다.
+- 통합 테스트에 대한 생각, 인터페이스 사용, fake 객체 등등 현업이든 개인 프로젝트든 나만의 생각을 갖고 있던 부분에 대해 시야가 많이 넓어진것 같다는 느낌이 들었다.
+(코드 한줄을 작성 하더라도 뒷받침할 수 있는 근거와 이유가 필요하다.)
+
+## 참고하면 좋은 글
+
+- https://techblog.woowahan.com/2613/
+- http://cloudrain21.com/test-driven-development
+- https://toss.tech/article/test-strategy-server
+- https://martinfowler.com/articles/mocksArentStubs.html
+- https://www.youtube.com/watch?v=bIeqAlmNRrA
+- https://www.youtube.com/watch?v=YdtknE_yPk4
+- https://www.youtube.com/watch?v=affikK1obXw
+- https://www.youtube.com/watch?v=ASSp38BguWI
