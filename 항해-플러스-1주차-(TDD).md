@@ -126,3 +126,7 @@ UserPoint 클래스의 책임 검증을 UserPointTest가 아닌 PointServiceTest
 - https://www.youtube.com/watch?v=YdtknE_yPk4
 - https://www.youtube.com/watch?v=affikK1obXw
 - https://www.youtube.com/watch?v=ASSp38BguWI
+
+## 2주차
+
+- [항해 플러스 2주차 (설계)](https://github.com/crispindeity/hhplus-server-jvm/wiki/%ED%95%AD%ED%95%B4-%ED%94%8C%EB%9F%AC%EC%8A%A4-2%EC%A3%BC%EC%B0%A8-(%EC%84%A4%EA%B3%84))
