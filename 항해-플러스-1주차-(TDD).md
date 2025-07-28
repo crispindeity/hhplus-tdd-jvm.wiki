@@ -12,12 +12,84 @@
 - 기초 학습자료로 부족한 부분을 학습합니다.
 - 주어진 과제를 분석하고 TDD 기반으로 개발을 진행합니다.
 
-### 
+### 멘토링 내용
+
+1. 유닛(단위) 테스트가 잘 작성 되어 있다면 통합 테스트는 필요가 없는걸까요?
+- 통합 테스트는 단위 테스트로 검증하기 어려운 영역을 검증하기 위한 테스트라고 생각됩니다. 모든 기능에 대한 통합 테스트는 생산성 관점에서 조금은 불필요하다 생각됩니다.
+2. fake 객체 사용에 대한 궁금증 fake 객체와 mock 의 사용은 각각 장단점이 있는것 같은데 저는 fake 를 좀 더 선호합니다. 이걸 어떻게 결정해야할까요?
+- mock 사용에 대한 대부분의 단점들은 mock 사용에 대한 숙련도가 낮아서 발생하는것 같습니다. 생산성 측면에서 mock 을 사용하는게 좀 더 좋다고 생각됩니다.
+3. 서비스 레이어의 에 대한 인터페이스 사용 질문
+- 요즘 추세는 서비스를 인터페이스로 추상화 하지 않기 때문에 굳이 사용할 필요는 없을것 같다는 생각입니다.
+4. kotest 사용에 대한 질문(의존성 주입등 불편한점이 있어 사용이 조금 꺼려지는데 혹시 사용하고 계신가요?)
+- 통합 테스트에서는 사용하고 있지 않고, 단위 테스트 정도에서 사용하고 있습니다.
+
+### 1주차 과정을 통해 내가 얻은 내용
+
+1. 너무 과한 추상화는 피하자, 이유 없이 추상화하고 인터페이스를 사용하는건 좋지 않은것 같다.
+- 사실 이부분은 아직 확신이 들진 않는다, 좀 더 경험이 필요한 부분이라 생각된다.
+2. 도메인 클래스 테스트
+- 이번 과제에서 `fail` 을 받게 된 가장 큰 이유, 서비스 테스트를 작성하고 검증하기 때문에 굳이 도메인 클래스에 대한 테스트가 필요한지
+지금까지 단 한번도 생각하지 못했는데, 이걸 왜 지금까지 테스트하지 않고 있었는지 의문이 많이 드는 순간이였다.
+```kotlin
+data class UserPoint(
+    val id: Long,
+    val point: Long,
+    val updateMillis: Long
+) {
+    companion object {
+        private const val USER_POINT_LIMIT = 1_000_000
+        private const val SINGLE_CHARGE_LIMIT = 100_000
+    }
+
+    fun pointCharge(amount: Long): UserPoint {
+        verifyPointsCharge(amount)
+        return this.copy(
+            point = point + amount,
+            updateMillis = System.currentTimeMillis()
+        )
+    }
+
+    fun pointUse(amount: Long): UserPoint {
+        verifyPointUse(amount)
+        return this.copy(
+            point = point - amount,
+            updateMillis = System.currentTimeMillis()
+        )
+    }
+
+    private fun verifyPointsCharge(amount: Long) {
+        if (amount > 0 &&
+            amount <= SINGLE_CHARGE_LIMIT &&
+            this.point + amount <= USER_POINT_LIMIT
+        ) {
+            return
+        }
+        throw CustomException(
+            codeInterface = ErrorCode.POINTS_CHARGE_VERIFY_FAIL,
+            additionalMessage = "requestPoint: $amount, currentPoint: ${this.point}"
+        )
+    }
+
+    private fun verifyPointUse(amount: Long) {
+        if (amount >= 0 && this.point - amount >= 0) {
+            return
+        }
+        throw CustomException(
+            codeInterface = ErrorCode.POINTS_USE_VERIFY_FAIL,
+            additionalMessage = "requestPoint: $amount, currentPoint: ${this.point}"
+        )
+    }
+}
+```
+나름 관심사를 분리하기 위해 point 충전, 차감 관련 로직을 Point 도메인 클래스 내부로 옮겨 놓고선 막상 테스트는 작성하지 않았다.
+PointService 를 구현하면서 TDD 를 통해 테스트를 작성하고 로직을 구현했는데, 그 과정중에 충전, 차감 로직을 도메인 클래스 내부로 옮겼는데 이게 별도의 테스트가 추가로 필요한지 생각하지 못했다. 피드백에 담겨 있듯이 클래스의 책임을 부여하고 검증하는 과정에서 검증 과정이 빠지고 말았던..
 
 ### 관련 포스팅
+
 - [(Test) TDD, 단위 테스트, 통합 테스트](https://crispindeity.github.io/posts/(Test)-TDD,-%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8,-%ED%86%B5%ED%95%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/)
 
 #### Repo
+
 - [1주차 과제 Repo](https://github.com/crispindeity/hhplus-tdd-jvm)
 - [1주차 과제 RP](https://github.com/crispindeity/hhplus-tdd-jvm/pull/1)
 - [1주자 과제 피드백 반영 PR](https://github.com/crispindeity/hhplus-tdd-jvm/pull/2)
@@ -35,6 +107,9 @@ UserPoint 클래스의 책임 검증을 UserPointTest가 아닌 PointServiceTest
 > - 테스트 코드는 작성하기 쉽고 실행하기 쉬워야 지속 가능합니다. 통합테스트의 범위도 적절하게 분리하는 것이 좋습니다. 시스템 안정성 100%는 테스트 코드를 통해 이룰 수는 없습니다.
 
 ### 결과
+
 - `fail`
+
+### 피드백 이후
 
 ## Reference
