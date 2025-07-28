@@ -14,12 +14,27 @@
 
 ### 
 
+### 관련 포스팅
+- [(Test) TDD, 단위 테스트, 통합 테스트](https://crispindeity.github.io/posts/(Test)-TDD,-%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8,-%ED%86%B5%ED%95%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/)
+
 #### Repo
 - [1주차 과제 Repo](https://github.com/crispindeity/hhplus-tdd-jvm)
 - [1주차 과제 RP](https://github.com/crispindeity/hhplus-tdd-jvm/pull/1)
 - [1주자 과제 피드백 반영 PR](https://github.com/crispindeity/hhplus-tdd-jvm/pull/2)
 
-## 관련 포스팅
-- [(Test) TDD, 단위 테스트, 통합 테스트](https://crispindeity.github.io/posts/(Test)-TDD,-%EB%8B%A8%EC%9C%84-%ED%85%8C%EC%8A%A4%ED%8A%B8,-%ED%86%B5%ED%95%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8/)
+## 과제
+
+### 피드백
+
+> - 정책을 잘 정의하고, 4가지 기능에 대한 구현이 잘 작성되었는지 : O
+> - 4가지 기본 기능에 대한 테스트가 잘 작성되었는지 : X(구현과 테스트가 되어있으나, 모든 구현 클래스는 책임을 갖고 그에 따른 검증을 클래스 단위로 해야합니다. 
+UserPoint 클래스의 책임 검증을 UserPointTest가 아닌 PointServiceTest에서 처리하고 있는데 TDD 및 단위테스트의 가장 중요한 원칙인 클래스의 책임을 검증하는 것이 핵심입니다.)
+> - 코드의 완성도가 높고 클래스 단위의 설계가 잘 분리되어 있습니다. 현업에서 잘 배우신 것 같습니다. 다만, 클래스의 책임을 부여하고 검증하는 것을 지속하는 TDD의 원칙을 준수하며 설계를 진행하지 않은 코드로 보입니다.
+> - 언급을 할까 했는데, 계층 사이 인터페이스도 저는 반드시 필요하다고 생각하지는 않습니다. 나아가, 각 인터페이스와 구현체의 패키지 구조를 단순화하면 좋겠습니다.
+> - 인터페이스 사용은 다수의 구현체가 동적으로 활용되지 않는다면 활용도가 떨어진다고 생각합니다.
+> - 테스트 코드는 작성하기 쉽고 실행하기 쉬워야 지속 가능합니다. 통합테스트의 범위도 적절하게 분리하는 것이 좋습니다. 시스템 안정성 100%는 테스트 코드를 통해 이룰 수는 없습니다.
+
+### 결과
+- `fail`
 
 ## Reference
