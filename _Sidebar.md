@@ -1,1 +1,1 @@
-sidebar
+sidebar 는 뭐지
